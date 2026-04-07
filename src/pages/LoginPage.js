@@ -10,12 +10,15 @@ const LoginPage = () => {
 
   const handleLogin = async (e) => {
     e.preventDefault();
+    console.log('Intentando login con:', email);
     setError('');
     setCargando(true);
     try {
-      await signInWithEmailAndPassword(auth, email, password);
+      const result = await signInWithEmailAndPassword(auth, email, password);
+      console.log('Login exitoso:', result.user.uid);
     } catch (err) {
-      setError('Correo o contraseña incorrectos');
+      console.error('Error login:', err);
+      setError('Error: ' + err.message);
     } finally {
       setCargando(false);
     }
