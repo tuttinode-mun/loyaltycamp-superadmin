@@ -14,7 +14,12 @@ const firebaseConfig = {
 
 const app = getApps().length === 0 ? initializeApp(firebaseConfig) : getApps()[0];
 
+// Segunda instancia para crear usuarios sin afectar la sesión actual
+const appSecundaria = getApps().find(a => a.name === 'secundaria') || 
+  initializeApp(firebaseConfig, 'secundaria');
+
 export const auth = getAuth(app);
+export const authSecundaria = getAuth(appSecundaria);
 export const db = getFirestore(app);
 
 export default app;
